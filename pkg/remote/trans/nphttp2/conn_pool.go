@@ -19,6 +19,7 @@ package nphttp2
 import (
 	"context"
 	"crypto/tls"
+	"fmt"
 	"net"
 	"runtime"
 	"runtime/debug"
@@ -105,7 +106,9 @@ var _ remote.LongConnPool = (*connPool)(nil)
 func (p *connPool) newTransport(ctx context.Context, dialer remote.Dialer, network, address string,
 	connectTimeout time.Duration, opts grpc.ConnectOptions,
 ) (grpc.ClientTransport, error) {
+	fmt.Println("before: dial conn")
 	conn, err := dialer.DialTimeout(network, address, connectTimeout)
+	fmt.Println("after: dial conn")
 	if err != nil {
 		return nil, err
 	}
